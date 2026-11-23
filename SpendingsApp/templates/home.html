@@ -3,63 +3,95 @@
 {% block content %}
 
 <div class="container">
-    
-    <h2>Submit Spending</h2>
-    <br>
-    
-    
-    <form id="submit-spending-form" action="" method="POST">
-        {% csrf_token %}
-        <div class="form-group">
-            <div class="row mb-3">
-                <div class="col-4">
-                    {{ spendingForm.spendingDate }}
-                </div>
-                <div class="col-2">
-                    <button type="button" class="btn btn-outline-secondary form-control" onclick="insertTodaysDate(document.getElementById('id_spendingDate'))">
-                        <i class="bi bi-calendar-event"></i>
-                    </button>
-                </div>
-                <div class="col">
-                    {{ spendingForm.category }}
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm bg-body-tertiary">
+                <div class="card-body">
+                    <h6 class="card-subtitle text-muted mb-2">Total Spent</h6>
+                    <p id="total-spent" class="card-text fs-3 fw-semibold mb-0">CHF 1'234.50</p>
+                    <small class="text-muted">Last 30 days</small>
                 </div>
             </div>
         </div>
-        <div class="row mb-3">
-            <div class="col-6">
-                {{ spendingForm.description }}
-            </div>
-            <div class="col">
-                {{ spendingForm.amount }}
-            </div>
-        </div>
-        <div class="row mb-3">
-            <div class="col">
-                <button type="submit" id="submit-spending-btn" class="btn btn-outline-secondary w-100">
-                    <i class="bi bi-database-add"></i>
-                </button>
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm bg-body-tertiary">
+                <div class="card-body">
+                    <h6 class="card-subtitle text-muted mb-2">Daily Average</h6>
+                    <p id="daily-average" class="card-text fs-3 fw-semibold mb-0">CHF 41.15</p>
+                    <small class="text-muted">Total / 30 days</small>
+                </div>
             </div>
         </div>
-    </form>
-    <br>
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm bg-body-tertiary">
+                <div class="card-body">
+                    <h6 class="card-subtitle text-muted mb-2">Top Category</h6>
+                    <p id="top-category" class="card-text fs-3 fw-semibold mb-0">Groceries</p>
+                    <small class="text-muted">CHF 480.20 in the last 30 days</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm bg-body-tertiary mb-4">
+        <div class="card-body">
+            <h2 class="h6 card-title text-muted mb-3"><b>Submit new spending</b></h2>
+            <form id="submit-spending-form" action="" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <div class="row mb-3">
+                        <div class="col-4">
+                            {{ spendingForm.spendingDate }}
+                        </div>
+                        <div class="col-2">
+                            <button type="button" class="btn btn-secondary form-control" onclick="insertTodaysDate(document.getElementById('id_spendingDate'))">
+                                <i class="bi bi-calendar-event"></i>
+                            </button>
+                        </div>
+                        <div class="col">
+                            {{ spendingForm.category }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        {{ spendingForm.description }}
+                    </div>
+                    <div class="col">
+                        {{ spendingForm.amount }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <button type="submit" id="submit-spending-btn" class="btn btn-secondary w-100">
+                            <i class="bi bi-database-add"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
     
-    <h2>Recently submitted</h2>
-    <br>
-      
-    <table id="table-spendings" class="table table-striped" style="table-layout: fixed;">
-        <thead>
-            <tr>
-                <th style="width: 9%;" scope="col" class="col-xs-1">Date</th>
-                <th style="width: 23%;">Category</th>
-                <th style="width: 49%;">Description</th>
-                <th style="width: 13%;" class="text-end">Amount</th>
-                <th style="width: 3%;" class="text-end"></th>
-                <th style="width: 3%;" class="text-end"></th>
-            </tr>
-        </thead>
-        <tbody class="table-group-divider">
-        </tbody>
-    </table>
+    <div class="card shadow-sm bg-body-tertiary mb-4">
+        <div class="card-body">
+            <h2 class="h6 card-title text-muted mb-3"><b>Recently submitted</b></h2>
+            <table id="table-spendings" class="table" style="table-layout: fixed;">
+                <thead>
+                    <tr>
+                        <th style="width: 9%;" scope="col" class="col-xs-1">Date</th>
+                        <th style="width: 23%;">Category</th>
+                        <th style="width: 49%;">Description</th>
+                        <th style="width: 13%;" class="text-end">Amount</th>
+                        <th style="width: 3%;" class="text-end"></th>
+                        <th style="width: 3%;" class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 
 {% endblock %}
