@@ -66,3 +66,13 @@ class MonthlyAverageApi(AuthenticatedView):
             'category': asdict(category),
         }
         return JsonResponse(data, status=HTTPStatus.OK)
+
+
+class StatisticsApi(AuthenticatedView):
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        pass
+        
