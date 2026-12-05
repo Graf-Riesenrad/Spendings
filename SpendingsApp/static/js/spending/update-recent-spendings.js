@@ -1,5 +1,6 @@
 
 import { renderSpendingsTbody } from '../render-spendings-tbody.js';
+import { SPENDING_URLS } from './spending-urls.js';
 
 const SPENDING_COUNT = 10;
 
@@ -35,7 +36,7 @@ async function fetchRecentSpendings() {
         datatype: "json",
         contentType: "application/json",
         data: {spendings_count: SPENDING_COUNT, csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()},
-        url: DJANGO_URLS.spending_get_recent
+        url: SPENDING_URLS.getRecent
     });
 
     return data.spendings;

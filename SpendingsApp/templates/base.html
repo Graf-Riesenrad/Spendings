@@ -20,24 +20,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
     <script src=" https://cdn.jsdelivr.net/npm/date-fns@4.1.0/cdn.min.js "></script>
     
-    <script>
-      const DJANGO_URLS = {
-          register: "{% url 'register' %}",
-          user_add: "{% url 'user_add' %}",
-          change_password: "{% url 'change_password' %}",
-
-          spending_post: "{% url 'spending_post' %}",
-          spending_get_recent: "{% url 'spending_get_recent' %}",
-          spending_get: "{% url 'spending_get' %}",
-          spending_edit_base: "/spending/",
-          
-          category_get: "{% url 'category_get' %}",
-          category_post: "{% url 'category_post' %}",
-
-          monthly_average: "{% url 'monthly_average'%}",
-      };
-    </script>
-
     <script src="{% static 'js/dateFormat.js'%}"></script>
     <script src="{% static 'js/jquery-dateformat.js' %}"></script>
     <script src="{% static 'js/today.js'%}"></script>

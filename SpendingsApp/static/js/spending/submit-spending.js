@@ -3,6 +3,7 @@ import { updateRecentSpendings } from './update-recent-spendings.js';
 import { initSpendingFormValidation } from './spending-form-validation.js';
 import { showMessageBox } from '../messaging/show-message-box.js';
 import { initWhitespaceStripping, cleanAmount, cleanDescription } from '../strip-field-whitespace.js';
+import { SPENDING_URLS } from './spending-urls.js';
 
 
 const SPENDING_FORM_ID = 'submit-spending-form';
@@ -53,7 +54,7 @@ function sendSpendingToServer() {
     
     return $.ajax({
         type: "POST",
-        url: DJANGO_URLS.spending_post,
+        url: SPENDING_URLS.post,
         data: formData,
         processData: false,
         contentType: false,

@@ -1,8 +1,6 @@
 import { validateChangePasswordForm } from './validate-change-pass-form.js';
 import { showMessageBox } from '../messaging/show-message-box.js';
-
-
-const CHANGE_PASSWORD_URL = DJANGO_URLS.change_password;
+import { AUTH_URLS } from './auth-urls.js';
 
 const CHANGE_PASSWORD_BUTTON_ID = "#change-password-button";
 const CHANGE_PASSWORD_FORM_ID = "#change-password-form";
@@ -28,7 +26,7 @@ $(document).ready(function() {
         const csrfToken = $('input[name="csrfmiddlewaretoken"]').val();
 
         $.ajax({
-            url: CHANGE_PASSWORD_URL,
+            url: AUTH_URLS.changePassword,
             type: 'POST',
             data: {
                 csrfmiddlewaretoken: csrfToken,

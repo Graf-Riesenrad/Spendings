@@ -2,6 +2,7 @@
 import { initFilterformValidation } from "./filter-form-validate.js";
 import { renderSpendingsTbody } from "../render-spendings-tbody.js";
 import { initWhitespaceStripping, cleanAmount, cleanDescription } from "../strip-field-whitespace.js";
+import { SPENDING_URLS } from "../spending/spending-urls.js";
 
 
 const FILTER_FORM_ID = 'filter-form';
@@ -88,7 +89,7 @@ async function fetchSpendings() {
     try {
         const data = await $.ajax({
             type: "GET",
-            url: DJANGO_URLS.spending_get,
+            url: SPENDING_URLS.get,
             dataType: "json",
             data: filterData,
             traditional: true
