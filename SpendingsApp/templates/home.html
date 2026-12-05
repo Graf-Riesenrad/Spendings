@@ -4,35 +4,39 @@
 
 <div class="container">
 
-    <div class="row g-3 mb-4">
-        <div class="col-12 col-md-4">
-            <div class="card h-100 shadow-sm bg-body-tertiary">
-                <div class="card-body">
-                    <h6 class="card-subtitle text-muted mb-2">Total Spent</h6>
-                    <p id="total-spent" class="card-text fs-3 fw-semibold mb-0">CHF 1'234.50</p>
-                    <small class="text-muted">Last 30 days</small>
+    <div id="30-day-statistics">
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="card h-100 shadow-sm bg-body-tertiary">
+                    <div class="card-body">
+                        <h6 class="card-subtitle text-muted mb-2">Total Spent</h6>
+                        <p id="total-spent" class="card-text fs-3 fw-semibold mb-0">Loading...</p>
+                        <small id="total-spent-description" class="text-muted">Last 30 days</small>
+                        <p id="statistics-error" class="text-danger" role="alert"></p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-12 col-md-4">
-            <div class="card h-100 shadow-sm bg-body-tertiary">
-                <div class="card-body">
-                    <h6 class="card-subtitle text-muted mb-2">Daily Average</h6>
-                    <p id="daily-average" class="card-text fs-3 fw-semibold mb-0">CHF 41.15</p>
-                    <small class="text-muted">Total / 30 days</small>
+            <div class="col-12 col-md-4">
+                <div class="card h-100 shadow-sm bg-body-tertiary">
+                    <div class="card-body">
+                        <h6 class="card-subtitle text-muted mb-2">Daily Average</h6>
+                        <p id="daily-average" class="card-text fs-3 fw-semibold mb-0">Loading...</p>
+                        <small id="daily-average-description" class="text-muted">Total / 30 days</small>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-12 col-md-4">
-            <div class="card h-100 shadow-sm bg-body-tertiary">
-                <div class="card-body">
-                    <h6 class="card-subtitle text-muted mb-2">Top Category</h6>
-                    <p id="top-category" class="card-text fs-3 fw-semibold mb-0">Groceries</p>
-                    <small class="text-muted">CHF 480.20 in the last 30 days</small>
+            <div class="col-12 col-md-4">
+                <div class="card h-100 shadow-sm bg-body-tertiary">
+                    <div class="card-body">
+                        <h6 class="card-subtitle text-muted mb-2">Top Category</h6>
+                        <p id="top-category" class="card-text fs-3 fw-semibold mb-0">Loading...</p>
+                        <small id="top-category-amount" class="text-muted"></small>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
 
     <div class="card shadow-sm bg-body-tertiary mb-4">
         <div class="card-body">
@@ -98,6 +102,7 @@
 
 {% block extra_scripts %}
 {% load static %}
+<script type="module" src="{% static 'js/home-view/home-view.js' %}"></script>
 <script type="module" src="{% static 'js/spending/update-recent-spendings.js' %}"></script>
 <script type="module" src="{% static 'js/spending/submit-spending.js' %}"></script>
 <script type="module" src="{% static 'js/spending/delete-spending.js' %}"></script>
