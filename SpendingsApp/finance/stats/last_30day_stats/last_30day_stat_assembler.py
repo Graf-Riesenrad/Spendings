@@ -3,7 +3,7 @@ import datetime
 from .last_30days_statistics import Last30DayStatistics
 from .last_30day_data_gateway import Last30DayDataGateway
 from .no_spendings_error import NoSpendingsError
-from ..user_data import UserData
+from ...user_data import UserData
 
 class Last30DayStatAssembler:
 

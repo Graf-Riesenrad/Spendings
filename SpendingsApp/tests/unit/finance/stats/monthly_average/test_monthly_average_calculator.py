@@ -7,8 +7,8 @@ from SpendingsApp.finance.user_data import UserData
 from SpendingsApp.utils.date_range import DateRange
 from SpendingsApp.finance.category_data import CategoryData
 
-from SpendingsApp.finance.monthly_average.monthly_average_calculator import MonthlyAverageCalculator
-from SpendingsApp.finance.monthly_average.monthly_average_data_gateway import MonthlyAverageDataGateway
+from SpendingsApp.finance.stats.monthly_average.monthly_average_calculator import MonthlyAverageCalculator
+from SpendingsApp.finance.stats.monthly_average.monthly_average_data_gateway import MonthlyAverageDataGateway
 
 TESTED_MODULE = str(MonthlyAverageCalculator.__module__)
 

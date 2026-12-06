@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from ..category_data import CategoryData
+from ...category_data import CategoryData
 
 @dataclass
 class CategoryStats:

@@ -10,8 +10,8 @@ from SpendingsApp.database_gateways.database_user_converter import DatabaseUserC
 from SpendingsApp.database_gateways.database_category_converter import DatabaseCategoryConverter
 from SpendingsApp.database_gateways.finance.last_30day_stats.last_30day_database_gateway import Last30DayDatabaseGateway
 from SpendingsApp.database_gateways.finance.monthly_average.monthly_average_database_gateway import MonthlyAverageDatabaseGateway
-from SpendingsApp.finance.last_30day_stats.last_30day_stat_assembler import Last30DayStatAssembler
-from SpendingsApp.finance.monthly_average.monthly_average_calculator import MonthlyAverageCalculator
+from SpendingsApp.finance.stats.last_30day_stats.last_30day_stat_assembler import Last30DayStatAssembler
+from SpendingsApp.finance.stats.monthly_average.monthly_average_calculator import MonthlyAverageCalculator
 from SpendingsApp.request_data_preparation.last_30day_stats.last_30day_stat_data_preparer import Last30DayStatDataPreparer
 from SpendingsApp.request_data_preparation.monthly_average.monthly_average_data_preparer import MonthlyAverageDataPreparer
 
@@ -71,7 +71,7 @@ class MonthlyAverageApi(AuthenticatedView):
         return JsonResponse(data, status=HTTPStatus.OK)
 
 
-class StatisticsApi(AuthenticatedView):
+class ThirtyDayStatsApi(AuthenticatedView):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -93,4 +93,12 @@ class StatisticsApi(AuthenticatedView):
             statistics_request_data.user,
         )
         return JsonResponse({'statistics': asdict(statistics)}, status=HTTPStatus.OK)
-        
+
+
+class MonthlyTotalApi(AuthenticatedView):
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        return HttpResponseBadRequest("Not implemented yet")

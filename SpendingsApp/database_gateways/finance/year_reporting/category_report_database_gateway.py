@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from SpendingsApp.models import Category, Spending
 
 from SpendingsApp.finance.category_data import CategoryData
-from SpendingsApp.finance.monthly_average.monthly_average_calculator import MonthlyAverageCalculator
+from SpendingsApp.finance.stats.monthly_average.monthly_average_calculator import MonthlyAverageCalculator
 from SpendingsApp.finance.user_data import UserData
 from SpendingsApp.finance.year_reporting.category_report_gateway import CategoryReportGateway
 from SpendingsApp.finance.year_reporting.year_report import CategoryReport

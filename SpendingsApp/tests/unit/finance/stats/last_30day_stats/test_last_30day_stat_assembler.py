@@ -4,10 +4,10 @@ from unittest.mock import Mock
 import pytest
 
 from SpendingsApp.finance.category_data import CategoryData
-from SpendingsApp.finance.last_30day_stats.last_30day_data_gateway import Last30DayDataGateway
-from SpendingsApp.finance.last_30day_stats.last_30day_stat_assembler import Last30DayStatAssembler
-from SpendingsApp.finance.last_30day_stats.last_30days_statistics import CategoryStats
-from SpendingsApp.finance.last_30day_stats.no_spendings_error import NoSpendingsError
+from SpendingsApp.finance.stats.last_30day_stats.last_30day_data_gateway import Last30DayDataGateway
+from SpendingsApp.finance.stats.last_30day_stats.last_30day_stat_assembler import Last30DayStatAssembler
+from SpendingsApp.finance.stats.last_30day_stats.last_30days_statistics import CategoryStats
+from SpendingsApp.finance.stats.last_30day_stats.no_spendings_error import NoSpendingsError
 from SpendingsApp.finance.user_data import UserData
 
 

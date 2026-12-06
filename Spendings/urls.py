@@ -52,5 +52,6 @@ urlpatterns = [
 
     path('average/monthly', api.MonthlyAverageApi.as_view(), name='monthly_average'),
     path('year/report', api.YearReportApi.as_view(), name='year_report'),
-    path('statistics/last-30-days', api.StatisticsApi.as_view(), name='last_30day_statistics'),
+    path('statistics/last-30-days', api.ThirtyDayStatsApi.as_view(), name='last_30day_statistics'),
+    
 ]

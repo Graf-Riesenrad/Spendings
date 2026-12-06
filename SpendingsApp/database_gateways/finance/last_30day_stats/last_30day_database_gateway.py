@@ -4,9 +4,9 @@ import datetime
 from django.db.models import Sum
 
 from SpendingsApp.finance.category_data import CategoryData
-from SpendingsApp.finance.last_30day_stats.last_30day_data_gateway import Last30DayDataGateway
-from SpendingsApp.finance.last_30day_stats.last_30days_statistics import CategoryStats
-from SpendingsApp.finance.last_30day_stats.no_spendings_error import NoSpendingsError
+from SpendingsApp.finance.stats.last_30day_stats.last_30day_data_gateway import Last30DayDataGateway
+from SpendingsApp.finance.stats.last_30day_stats.last_30days_statistics import CategoryStats
+from SpendingsApp.finance.stats.last_30day_stats.no_spendings_error import NoSpendingsError
 from SpendingsApp.finance.user_data import UserData
 from SpendingsApp.models import Spending
 
