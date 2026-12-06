@@ -9,7 +9,13 @@
             <div class="col-12 col-md-4">
                 <div class="card h-100 shadow-sm bg-body-tertiary">
                     <div class="card-body">
-                        <h6 class="card-subtitle text-muted mb-2">Total Spent</h6>
+                        <h6 class="card-subtitle text-muted mb-2 d-flex align-items-center justify-content-between">
+                            <span>Total Spent</span>
+                            <span id="statistics-loader" class="d-none" role="status">
+                                <span class="spinner-grow spinner-grow-sm text-primary" aria-hidden="true"></span>
+                                <span class="">Updating statistics...</span>
+                            </span>
+                        </h6>
                         <p id="total-spent" class="card-text fs-3 fw-semibold mb-0">Loading...</p>
                         <small id="total-spent-description" class="text-muted">Last 30 days</small>
                         <p id="statistics-error" class="text-danger" role="alert"></p>

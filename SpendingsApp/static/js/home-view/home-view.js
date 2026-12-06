@@ -1,30 +1,61 @@
 
 
+const STATISTICS_URL = '/statistics/last-30-days';
+
 const LOCALE = 'de-CH'
 const TOTAL_SPENT_ID = 'total-spent';
 const DAILY_AVERAGE_ID = 'daily-average';
 const TOP_CATEGORY_ID = 'top-category';
 const TOP_CATEGORY_AMOUNT_ID = 'top-category-amount';
 const STATISTICS_ERROR_ID = 'statistics-error';
-const TOTAL_SPENT_DESCRIPTION_ID = 'total-spent-description';
-const DAILY_AVERAGE_DESCRIPTION_ID = 'daily-average-description';
+const STATISTICS_LOADER_ID = 'statistics-loader';
 
-async function updateStatistics() {
+let latestRequest = 0;
+let hasStatistics = false;
+
+class StatsLoader {
+    constructor(LOADER_ID) {
+        this.loader = document.getElementById(LOADER_ID);
+    }
+    
+    show() {
+        this.loader.classList.remove('d-none');
+    }
+    
+    hide() {
+        this.loader.classList.add('d-none');
+    }
+}
+
+const loader = new StatsLoader(STATISTICS_LOADER_ID);
+
+
+export async function updateStatistics() {
+    const request = ++latestRequest;
     const error = document.getElementById(STATISTICS_ERROR_ID);
+    loader.show();
     
     try {
         const stats = await fetchStatistics();
+        if (request !== latestRequest) 
+            return;
         renderStatistics(stats);
+        hasStatistics = true;
         error.textContent = '';
     } catch (problem) {
         console.error('Error loading statistics:', problem);
-        showError('Could not load statistics. Please reload the page.');
+        if (request !== latestRequest) 
+            return;
+        showError();
+    } finally {
+        if (request === latestRequest) 
+            loader.hide();
     }
 }
 
 async function fetchStatistics() {
     const response = await $.ajax({
-        url: '/statistics/last-30-days',
+        url: STATISTICS_URL,
         dataType: 'json',
         data: { as_of_date: today() }
     });
@@ -69,14 +100,18 @@ function formatMoney(amount) {
     return `CHF ${amount}`;
 }
 
-function showError(message) {
+function showError() {
     const error = document.getElementById(STATISTICS_ERROR_ID);
+    if (hasStatistics) {
+        error.textContent = 'Could not update statistics. Displayed values may be out of date.';
+        return;
+    }
+
     document.getElementById(TOTAL_SPENT_ID).textContent = '-';
-    document.getElementById(TOTAL_SPENT_DESCRIPTION_ID).textContent = '';
     document.getElementById(DAILY_AVERAGE_ID).textContent = '-';
-    document.getElementById(DAILY_AVERAGE_DESCRIPTION_ID).textContent = '';
     document.getElementById(TOP_CATEGORY_ID).textContent = '-';
-    error.textContent = message;
+    document.getElementById(TOP_CATEGORY_AMOUNT_ID).textContent = '';
+    error.textContent = 'Could not load statistics. Please reload the page.';
 }
 
 $(document).ready(updateStatistics);
