@@ -150,6 +150,18 @@ def test_calculate_rejects_ranges_before_year_one(
     gateway.get_monthly_total.assert_not_called()
 
 
+def test_calculate_accepts_january_of_year_one(
+    calculator: MonthlyTotalCalculator, gateway: Mock
+):
+    gateway.get_monthly_total.return_value = 0.0
+    user = UserData(id=1, name="alice")
+
+    totals = calculator.calculate(user, date(1, 1, 1), 1)
+
+    assert totals == [MonthlyTotal(month=1, year=1, total=0.0)]
+    gateway.get_monthly_total.assert_called_once_with(user, 1, 1)
+
+
 def test_calculate_propagates_gateway_errors(calculator: MonthlyTotalCalculator, gateway: Mock):
     gateway.get_monthly_total.side_effect = RuntimeError("Gateway error")
 
