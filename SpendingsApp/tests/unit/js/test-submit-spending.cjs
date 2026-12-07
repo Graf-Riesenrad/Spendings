@@ -22,6 +22,7 @@ function createSubmission(post, refreshRecent = async () => {}) {
         document, $, FormData: class {},
         SPENDING_URLS: { post: '/spending/post' },
         updateStatistics: () => calls.push('statistics'),
+        updateMonthlyChart: () => calls.push('monthly chart'),
         updateRecentSpendings: () => {
             calls.push('recent');
             return refreshRecent();
@@ -33,14 +34,14 @@ function createSubmission(post, refreshRecent = async () => {}) {
     return { calls, submit: context.executeSubmit };
 }
 
-test('refreshes statistics and recent spendings only after a successful submission', async () => {
+test('refreshes statistics, monthly chart and recent spendings only after a successful submission', async () => {
     let resolvePost;
     const view = createSubmission(() => new Promise(resolve => { resolvePost = resolve; }));
     const submission = view.submit();
     assert.deepEqual(view.calls, []);
     resolvePost({});
     await submission;
-    assert.deepEqual(view.calls, ['reset', 'statistics', 'recent']);
+    assert.deepEqual(view.calls, ['reset', 'statistics', 'monthly chart', 'recent']);
 });
 
 test('does not refresh or reset after a failed submission', async () => {
@@ -55,6 +56,7 @@ test('reports recent-list refresh failure separately from the successful submiss
     assert.deepEqual(view.calls, [
         'reset',
         'statistics',
+        'monthly chart',
         'recent',
         'Spending submitted, but recent spendings could not be refreshed.'
     ]);

@@ -5,7 +5,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const script = fs.readFileSync(
-    path.join(__dirname, '../../../static/js/home-view/home-view.js'),
+    path.join(__dirname, '../../../static/js/home-view/thirty-day-statistics.js'),
     'utf8'
 );
 

@@ -55,7 +55,7 @@
                                 {{ spendingForm.spendingDate }}
                             </div>
                             <div class="col-4">
-                                <button type="button" class="btn btn-secondary form-control" onclick="insertTodaysDate(document.getElementById('id_spendingDate'))">
+                                <button type="button" class="btn btn-outline-secondary form-control" onclick="insertTodaysDate(document.getElementById('id_spendingDate'))">
                                     <i class="bi bi-calendar-event"></i>
                                 </button>
                             </div>
@@ -69,7 +69,7 @@
                         <div class="mb-3">
                             {{ spendingForm.amount }}
                         </div>
-                        <button type="submit" id="submit-spending-btn" class="btn btn-secondary w-100">
+                        <button type="submit" id="submit-spending-btn" class="btn btn-primary w-100">
                             <i class="bi bi-database-add"></i>
                         </button>
                     </form>
@@ -82,10 +82,10 @@
                     <h2 class="h6 card-subtitle text-muted mb-2">Monthly Expenses</h2>
                     <div style="position: relative; height: 280px;">
                         <canvas id="monthly-spending-chart" role="img"
-                                aria-label="Example monthly expenses from January to December in CHF"></canvas>
+                                aria-label="Monthly expenses for the last 12 months in CHF"></canvas>
                     </div>
                     <p id="monthly-chart-status" class="text-muted small mt-2" aria-live="polite">
-                        Example data in CHF, not your actual expenses.
+                        Loading monthly expenses...
                     </p>
                 </div>
             </div>
@@ -118,34 +118,8 @@
 {% block extra_scripts %}
 {% load static %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
-<script>
-    if (typeof Chart === 'undefined') {
-        document.getElementById('monthly-chart-status').textContent = 'Could not load the example chart.';
-        console.error('Could not load Chart.js for the monthly expenses chart.');
-    } else {
-        new Chart(document.getElementById('monthly-spending-chart'), {
-            type: 'bar',
-            data: {
-                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                datasets: [{
-                    label: 'Example expenses (CHF)',
-                    data: [1250, 980, 1430, 1120, 1360, 1050, 1580, 1210, 970, 1490, 1180, 1320],
-                    backgroundColor: '#0d6efd'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    x: { ticks: { color: '#adb5bd' } },
-                    y: { beginAtZero: true, ticks: { color: '#adb5bd' } }
-                },
-                plugins: { legend: { labels: { color: '#adb5bd' } } }
-            }
-        });
-    }
-</script>
-<script type="module" src="{% static 'js/home-view/home-view.js' %}"></script>
+<script type="module" src="{% static 'js/home-view/monthly-chart.js' %}"></script>
+<script type="module" src="{% static 'js/home-view/thirty-day-statistics.js' %}"></script>
 <script type="module" src="{% static 'js/spending/update-recent-spendings.js' %}"></script>
 <script type="module" src="{% static 'js/spending/submit-spending.js' %}"></script>
 <script type="module" src="{% static 'js/spending/delete-spending.js' %}"></script>
