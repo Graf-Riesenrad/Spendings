@@ -1,13 +1,15 @@
 
 import { validateRegisterForm } from "./validate-register-form.js";
 import { showMessageBox } from '../messaging/show-message-box.js';
+import { AUTH_URLS } from './auth-urls.js';
+
+
 
 const REGISTER_FORM_ID = "#register-form";
 
 const USERNAME_FIELD_ID = "#username";
 const EMAIL_FIELD_ID = "#email";
 const PASSWORD1_FIELD_ID = "#password1";
-const PASSWORD2_FIELD_ID = "#password2";
 
 $(document).ready(function() {
     validateRegisterForm(REGISTER_FORM_ID);
@@ -28,7 +30,7 @@ $(document).ready(function() {
             password: $(PASSWORD1_FIELD_ID).val()
         };
         $.ajax({
-            url: DJANGO_URLS.user_add,
+            url: AUTH_URLS.userAdd,
             type: "POST",
             data: formData,
             success: function(response) {

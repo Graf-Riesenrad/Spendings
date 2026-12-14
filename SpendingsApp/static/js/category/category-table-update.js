@@ -1,10 +1,11 @@
 import { renderCategoriesTbody } from './category-tbody-render.js';
+import { CATEGORY_URLS } from './category-urls.js';
 
 
 export function categoryTableUpdate() {
     $.ajax({
         type: "GET",
-        url: DJANGO_URLS.category_get,
+        url: CATEGORY_URLS.get,
         success: function(data) {
             const categoryTable = document.getElementById('category-table');
             if (!categoryTable || !data.categories)

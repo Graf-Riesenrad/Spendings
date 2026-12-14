@@ -3,6 +3,9 @@ import { updateRecentSpendings } from './update-recent-spendings.js';
 import { initSpendingFormValidation } from './spending-form-validation.js';
 import { showMessageBox } from '../messaging/show-message-box.js';
 import { initWhitespaceStripping, cleanAmount, cleanDescription } from '../strip-field-whitespace.js';
+import { SPENDING_URLS } from './spending-urls.js';
+import { updateStatistics } from '../home-view/thirty-day-statistics.js';
+import { updateMonthlyChart } from '../home-view/monthly-chart.js';
 
 
 const SPENDING_FORM_ID = 'submit-spending-form';
@@ -10,7 +13,7 @@ const SPENDING_FORM_ID = 'submit-spending-form';
 $(document).ready(function() {
     const form = document.getElementById(SPENDING_FORM_ID);
     if (!form) {
-        console.warn('Submit spending form not found — client-side validation may not work as expected.');
+        console.error('Submit spending form not found — can not proceed.');
         return;
     }
     
@@ -34,11 +37,17 @@ async function executeSubmit() {
 
     try {
         await sendSpendingToServer();
-        updateRecentSpendings();
-        resetSpendingForm();
     } catch (error) {
         showMessageBox("Error submitting spending. Please check the console for details.", 'error');
+        return;
     }
+
+    resetSpendingForm();
+    updateStatistics();
+    updateMonthlyChart();
+    updateRecentSpendings().catch(() => {
+        showMessageBox("Spending submitted, but recent spendings could not be refreshed.", 'error');
+    });
 }
 
 function resetSpendingForm() {
@@ -53,7 +62,7 @@ function sendSpendingToServer() {
     
     return $.ajax({
         type: "POST",
-        url: DJANGO_URLS.spending_post,
+        url: SPENDING_URLS.post,
         data: formData,
         processData: false,
         contentType: false,

@@ -1,11 +1,11 @@
-
+import { SPENDING_URLS } from './spending-urls.js';
 
 $(document).on('click', '.delete-spending-btn', function() {
     const spendingId = $(this).data('spending-id');
     const fadeOutDuration = 300;
     $.ajax({
         type: "POST",
-        url: `/spending/delete/${spendingId}`,
+        url: `${SPENDING_URLS.delete}${spendingId}`,
         data: {csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()},
         success: function(_response) {
             const table_row = $(`button[data-spending-id='${spendingId}']`).closest('tr');

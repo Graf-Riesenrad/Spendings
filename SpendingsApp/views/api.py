@@ -1,6 +1,7 @@
 
 
 from dataclasses import asdict
+from datetime import date
 from http import HTTPStatus
 
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, JsonResponse
@@ -8,9 +9,15 @@ from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, JsonR
 from SpendingsApp.views.auth_views import AuthenticatedView
 from SpendingsApp.database_gateways.database_user_converter import DatabaseUserConverter
 from SpendingsApp.database_gateways.database_category_converter import DatabaseCategoryConverter
+from SpendingsApp.database_gateways.finance.last_30day_stats.last_30day_database_gateway import Last30DayDatabaseGateway
 from SpendingsApp.database_gateways.finance.monthly_average.monthly_average_database_gateway import MonthlyAverageDatabaseGateway
-from SpendingsApp.finance.monthly_average.monthly_average_calculator import MonthlyAverageCalculator
+from SpendingsApp.database_gateways.finance.monthly_total.monthly_total_database_gateway import MonthlyTotalDatabaseGateway
+from SpendingsApp.finance.stats.last_30day_stats.last_30day_stat_assembler import Last30DayStatAssembler
+from SpendingsApp.finance.stats.monthly_average.monthly_average_calculator import MonthlyAverageCalculator
+from SpendingsApp.finance.stats.monthly_total.monthly_total_calculator import MonthlyTotalCalculator
+from SpendingsApp.request_data_preparation.last_30day_stats.last_30day_stat_data_preparer import Last30DayStatDataPreparer
 from SpendingsApp.request_data_preparation.monthly_average.monthly_average_data_preparer import MonthlyAverageDataPreparer
+from SpendingsApp.request_data_preparation.monthly_total.monthly_total_data_preparer import MonthlyTotalDataPreparer
 
 from SpendingsApp.factories import YearReportApiFactory
 
@@ -66,3 +73,52 @@ class MonthlyAverageApi(AuthenticatedView):
             'category': asdict(category),
         }
         return JsonResponse(data, status=HTTPStatus.OK)
+
+
+class ThirtyDayStatsApi(AuthenticatedView):
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._data_preparer = Last30DayStatDataPreparer(DatabaseUserConverter())
+        self._statistics_assembler = Last30DayStatAssembler(Last30DayDatabaseGateway())
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        request_data = {
+            'user': request.user,
+            'as_of_date': request.GET.get('as_of_date'),
+        }
+        try:
+            statistics_request_data = self._data_preparer.prepare(request_data)
+        except ValueError as error:
+            return HttpResponseBadRequest(str(error))
+
+        statistics = self._statistics_assembler.assemble(
+            statistics_request_data.as_of_date,
+            statistics_request_data.user,
+        )
+        return JsonResponse({'statistics': asdict(statistics)}, status=HTTPStatus.OK)
+
+
+class MonthlyTotalApi(AuthenticatedView):
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._data_preparer = MonthlyTotalDataPreparer(DatabaseUserConverter())
+        self._calculator = MonthlyTotalCalculator(MonthlyTotalDatabaseGateway())
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        request_data = {
+            'month': request.GET.get('month'),
+            'year': request.GET.get('year'),
+            'month_count': request.GET.get('month_count'),
+            'user': request.user,
+        }
+        try:
+            prepared = self._data_preparer.prepare(request_data)
+            last_month = date(prepared.year, prepared.month, 1)
+            totals = self._calculator.calculate(prepared.user, last_month, prepared.month_count)
+        except ValueError as error:
+            return HttpResponseBadRequest(str(error))
+
+        response = {'monthly_totals': [asdict(total) for total in totals]}
+        return JsonResponse(response, status=HTTPStatus.OK)

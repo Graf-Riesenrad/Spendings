@@ -2,7 +2,7 @@
 from django.contrib.auth import get_user_model
 
 from SpendingsApp.finance.category_data import CategoryData
-from SpendingsApp.finance.monthly_average.monthly_average_data_gateway import MonthlyAverageDataGateway
+from SpendingsApp.finance.stats.monthly_average.monthly_average_data_gateway import MonthlyAverageDataGateway
 from SpendingsApp.finance.user_data import UserData
 from SpendingsApp.models import Category, Spending
 from SpendingsApp.utils.date_range import DateRange

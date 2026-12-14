@@ -1,10 +1,12 @@
 
+import { CATEGORY_URLS } from './category-urls.js';
+
 $(document).on('click', '.delete-category-btn', function() {
     const categoryId = $(this).data('category-id');
     const fadeOutDuration = 300;
     $.ajax({
         type: "POST",
-        url: `category/delete/${categoryId}`,
+        url: `${CATEGORY_URLS.delete}${categoryId}`,
         data: {csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()},
         success: function(_response) {
             const table_row = $(`button[data-category-id='${categoryId}']`).closest('tr');

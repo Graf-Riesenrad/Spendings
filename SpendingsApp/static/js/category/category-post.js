@@ -1,9 +1,11 @@
 import { initCategoryFormValidation } from './category-form-validate.js';
 import { categoryTableUpdate } from './category-table-update.js';
 import { showMessageBox } from '../messaging/show-message-box.js';
+import { CATEGORY_URLS } from './category-urls.js';
 
 const CATEGORY_FORM_ID = 'category-form';
 const SUBMIT_BTN_ID = 'category-submit-btn';
+
 
 $(document).ready(function() {
     const form = document.getElementById(CATEGORY_FORM_ID);
@@ -40,7 +42,7 @@ async function executeCategoryPost() {
 async function submitCategoryToServer(formData) {
     await $.ajax({
         type: "POST",
-        url: DJANGO_URLS.category_post,
+        url: CATEGORY_URLS.post,
         data: formData,
         processData: false,
         contentType: false,
