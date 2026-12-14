@@ -1,4 +1,4 @@
-
+import { SPENDING_URLS } from "./spending/spending-urls.js";
 
 export function renderSpendingsTbody(spendings) {
     const tbody = document.createElement('tbody');
@@ -23,7 +23,7 @@ export function renderSpendingsTbody(spendings) {
         const buttonClasses = "btn btn-sm py-0 px-1";
         
         const editButton = document.createElement('a');
-        editButton.href = `${DJANGO_URLS.spending_edit_base}${spending.id}`;
+        editButton.href = `${SPENDING_URLS.view}${spending.id}`;
         editButton.className = `${buttonClasses} btn-outline-secondary`;
         const editIcon = document.createElement('i');
         editIcon.className = 'bi bi-pencil';

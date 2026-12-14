@@ -3,6 +3,7 @@ import { renderMonthTable } from './month-table-renderer.js';
 import { initMonthFormValidation } from './month-form-validate.js';
 import { MonthOfYear } from './month-of-year.js';
 import { getNextMonth, getPreviousMonth, monthOfYearToDate } from './jump-month.js';
+import { SPENDING_URLS } from '../spending/spending-urls.js';
 
 
 
@@ -112,7 +113,7 @@ import { getNextMonth, getPreviousMonth, monthOfYearToDate } from './jump-month.
         try {
             const data = await $.ajax({
                 type: 'GET',
-                url: DJANGO_URLS.spending_get,
+                url: SPENDING_URLS.get,
                 data: { start_date: startIso, end_date: endIso },
             });
             return data.spendings;
