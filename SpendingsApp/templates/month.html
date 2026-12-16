@@ -27,6 +27,19 @@
 </form>
 
 <br>
+    <div class="card shadow-sm bg-body-tertiary mb-4">
+        <div class="card-body">
+            <h2 class="h6 card-subtitle text-muted mb-2">Top 10 Category Expenses</h2>
+            <div style="position: relative; height: 280px;">
+                <canvas id="category-spending-chart" role="img"
+                        aria-label="Example chart of the top 10 category expenses in CHF"></canvas>
+            </div>
+            <p id="category-chart-status" class="text-muted small mt-2" aria-live="polite">
+                Example data only; not based on the selected month.
+            </p>
+        </div>
+    </div>
+
     <table id="month-spendings-table" class="table table-striped">
         <thead>
             <tr>
@@ -46,6 +59,8 @@
 
 {% block extra_scripts %}
 {% load static %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script type="module" src="{% static 'js/month-view/category-chart.js' %}"></script>
 <script type="module" src="{% static 'js/month-view/month-view.js' %}"></script>
 <script type="module" src="{% static 'js/spending/delete-spending.js' %}"></script>
 {% endblock %}
